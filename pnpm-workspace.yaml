@@ -1,0 +1,11 @@
+packages:
+  - "plugin/extension"
+  - "desktop/client"
+  - "web"
+  - "common/contracts"
+
+allowBuilds:
+  electron: true
+  "@tailwindcss/oxide": true
+  "esbuild": true
+  "sharp": true

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Combined WS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">◆</span><span>Combined WS<small>Desktop workspace</small></span></div>
+      <div class="sidebar-heading"><span>Projects</span><button id="new-project" class="icon-button" aria-label="New project" title="New project">+</button></div>
+      <nav id="project-list" aria-label="Local projects"></nav>
+      <div class="sidebar-heading provider-heading"><span>AI providers</span></div>
+      <nav id="provider-list" aria-label="Project AI providers"></nav>
+    </aside>
+    <header class="topbar">
+      <div class="breadcrumb"><span>Projects</span><span aria-hidden="true">/</span><strong id="current-project"></strong></div>
+      <div class="branch-control">
+        <label for="branch-picker">Branch</label>
+        <select id="branch-picker"></select>
+        <button class="icon-button" id="new-branch" aria-label="New branch" title="New branch">+</button>
+        <button class="button" id="new-chat-instance">New chat instance</button>
+        <button class="button" id="handoffs">Handoffs</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="conversation" aria-labelledby="surface-heading">
+        <div class="welcome">
+          <div id="surface-icon" class="surface-icon" aria-hidden="true">✦</div>
+          <h1 id="surface-heading">Your project workspace</h1>
+          <div id="connection-modes" class="connection-modes" hidden>
+            <button class="button" id="choose-web">Use web account</button>
+            <button class="button" id="choose-api">Use API key</button>
+          </div>
+          <p id="surface-detail">Add ChatGPT, Claude, or Gemini to organize your work in this project.</p>
+          <p id="linked-chat" class="linked-chat" hidden></p>
+          <button id="open-provider" class="button primary" hidden>Open web chat</button>
+          <button id="link-chat" class="button" hidden>Link existing chat</button>
+          <button id="unlink-chat" class="button" hidden>Unlink chat</button>
+        </div>
+        <section id="api-panel" class="composer" hidden>
+          <label id="strict-memory-option" hidden><input id="strict-memory-mode" type="checkbox"> Answer from shared memory</label>
+          <p id="credential-status" role="status"></p>
+          <details id="api-settings">
+            <summary>API key settings</summary>
+            <form id="api-config">
+              <label for="api-key">Provider API key</label>
+              <input id="api-key" type="password" maxlength="512" autocomplete="off" required>
+              <label for="api-model">Model ID</label>
+              <input id="api-model" maxlength="120" required>
+              <p>API requests use your provider account’s billing and limits.</p>
+              <button class="button primary">Verify and save key</button>
+              <button id="remove-key" class="button" type="button" hidden>Remove key from this device</button>
+            </form>
+          </details>
+          <button id="load-earlier" class="button" type="button" hidden>Show earlier messages</button>
+          <div id="api-transcript" class="api-transcript" aria-live="polite"></div>
+          <p id="api-feedback" role="status"></p>
+        </section>
+        <form class="composer chat-composer" id="api-chat" hidden>
+          <label for="draft" id="chat-label">Message</label>
+          <textarea id="draft" rows="2" maxlength="20000" required></textarea>
+          <div class="composer-actions">
+            <p id="composer-hint"></p>
+            <button id="copy-draft" class="button" type="button">Copy draft</button>
+            <button id="send-chat" class="button primary" type="submit" hidden disabled>Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <aside class="context" aria-label="Project context">
+      <h2>Project context</h2>
+      <section class="context-card">
+        <h3><span aria-hidden="true">▱</span> Local folder</h3>
+        <p id="folder-path">Attach a folder to associate it with this project.</p>
+        <div class="actions"><button class="button" id="attach-folder">Attach folder</button><button class="button" id="detach-folder" hidden>Detach</button></div>
+      </section>
+      <section class="context-card">
+        <h3>Project files</h3>
+        <p>Upload files and add them to project memory.</p>
+        <button class="button" id="manage-files">Manage files</button>
+      </section>
+      <section class="context-card">
+        <h3><span aria-hidden="true">◇</span> Shared memory</h3>
+        <p id="api-status" role="status">Checking local API…</p>
+        <p>Web chats open independently. Shared memory requires an authenticated connection.</p>
+        <p id="inherited-memory" hidden></p>
+        <button id="preview-chat-memory" class="button" hidden>Preview chat memory</button>
+        <button id="manage-memory-connection" class="button" type="button">Shared memory connection</button>
+        <button id="retry-api" class="button">Retry API check</button>
+      </section>
+    </aside>
+  </div>
+  <dialog id="project-dialog"><form id="project-form">
+    <h2>New project</h2>
+    <label for="project-name">Project name</label>
+    <input id="project-name" maxlength="80" required>
+    <fieldset class="project-providers">
+      <legend>Add web chats</legend>
+      <label><input type="checkbox" name="provider" value="chatgpt"> ChatGPT</label>
+      <label><input type="checkbox" name="provider" value="claude"> Claude</label>
+      <label><input type="checkbox" name="provider" value="gemini"> Gemini</label>
+    </fieldset>
+    <div class="dialog-actions"><button class="button cancel" type="button">Cancel</button><button class="button primary" type="submit">Create project</button></div>
+  </form></dialog>
+  <dialog id="branch-dialog"><form id="branch-form">
+    <h2>New branch</h2>
+    <label for="branch-name">Branch name</label>
+    <input id="branch-name" maxlength="80" required>
+    <div class="dialog-actions"><button class="button cancel" type="button">Cancel</button><button class="button primary" type="submit">Create branch</button></div>
+  </form></dialog>
+  <dialog id="chat-instance-dialog"><form id="chat-instance-form">
+    <h2>New chat instance</h2>
+    <p>Start with an empty transcript and keep access to saved memory from the parent branch.</p>
+    <label for="chat-instance-name">Chat name</label>
+    <input id="chat-instance-name" maxlength="120" required>
+    <p id="chat-instance-linked" hidden></p>
+    <p id="chat-instance-handoff" hidden></p>
+    <div id="chat-instance-targets" hidden>
+      <label for="chat-instance-workspace">Shared workspace</label>
+      <select id="chat-instance-workspace"></select>
+      <label for="chat-instance-project">Shared project</label>
+      <select id="chat-instance-project"></select>
+      <label for="chat-instance-parent">Parent branch</label>
+      <select id="chat-instance-parent"></select>
+      <button class="button" type="button" id="chat-instance-create-parent" hidden></button>
+    </div>
+    <button class="button" type="button" id="chat-instance-connect" hidden>Connect shared memory</button>
+    <p id="chat-instance-status" role="status"></p>
+    <button class="button" type="button" id="chat-instance-link-parent" hidden>Link current branch</button>
+    <div class="dialog-actions"><button class="button cancel" type="button">Cancel</button><button class="button primary" type="submit" id="chat-instance-submit">Create chat</button></div>
+  </form></dialog>
+
+  <dialog id="handoff-dialog">
+    <h2>Workflow handoffs</h2>
+    <button class="button" id="handoff-link-branch" hidden>Link current branch</button>
+    <div class="dialog-actions">
+      <button class="button" id="handoff-drafts">Review draft</button>
+      <button class="button" id="handoff-ready">Find ready handoff</button>
+    </div>
+    <form id="handoff-form">
+      <label for="handoff-title">Title</label><input id="handoff-title" required maxlength="160">
+      <label for="handoff-objective">Objective</label><textarea id="handoff-objective" rows="2" required maxlength="800"></textarea>
+      <label for="handoff-completed">Last completed step</label><textarea id="handoff-completed" rows="2" maxlength="800"></textarea>
+      <label for="handoff-next">Next action</label><textarea id="handoff-next" rows="2" required maxlength="800"></textarea>
+      <label for="handoff-blockers">Blockers, one per line</label><textarea id="handoff-blockers" rows="2" maxlength="2400"></textarea>
+      <label for="handoff-questions">Open questions, one per line</label><textarea id="handoff-questions" rows="2" maxlength="2400"></textarea>
+      <label for="handoff-source">From</label><select id="handoff-source"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option></select>
+      <label for="handoff-destination">Continue in</label><select id="handoff-destination"><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option></select>
+      <div class="dialog-actions"><button class="button" type="submit">Save draft and review evidence</button></div>
+    </form>
+    <label for="handoff-choice" id="handoff-choice-label" hidden>Choose a handoff</label>
+    <select id="handoff-choice" hidden></select>
+    <p id="handoff-status" role="status"></p>
+    <pre class="handoff-preview" id="handoff-preview" hidden></pre>
+    <div class="dialog-actions">
+      <button class="button" id="handoff-close">Close</button>
+      <button class="button" id="handoff-edit" hidden>Edit draft</button>
+      <button class="button" id="handoff-archive" hidden>Archive</button>
+      <button class="button primary" id="handoff-approve" hidden>Mark ready</button>
+      <button class="button primary" id="handoff-continue" hidden>Start fresh chat</button>
+    </div>
+  </dialog>
+  <dialog id="memory-connection-dialog"><form id="memory-connection-form">
+    <h2>Shared memory connection</h2>
+    <p id="memory-connection-project"></p>
+    <label for="memory-connection-token">Combined WS access token</label>
+    <input id="memory-connection-token" type="password" maxlength="4096" autocomplete="off" required>
+    <p id="memory-connection-status" role="status"></p>
+    <div class="dialog-actions">
+      <button class="button cancel" type="button">Close</button>
+      <button class="button" id="memory-connection-disconnect" type="button" hidden>Disconnect</button>
+      <button class="button primary" type="submit">Connect</button>
+    </div>
+  </form></dialog>
+  <dialog id="chat-memory-dialog"><form id="chat-memory-form">
+    <h2>Chat memory</h2>
+    <p>Preview saved memory matched to your draft. Copy it if you want to use it in a provider web chat.</p>
+    <p id="chat-memory-status" role="status"></p>
+    <pre id="chat-memory-preview" hidden></pre>
+    <button id="chat-memory-connect" class="button" type="button" hidden>Connect shared memory</button>
+    <div class="dialog-actions"><button class="button cancel" type="button">Close</button><button class="button" id="copy-chat-memory" type="button" disabled>Copy memory</button><button class="button primary" type="submit">Load memory</button></div>
+  </form></dialog>
+  <dialog id="link-dialog"><form id="link-form">
+    <h2 id="link-heading">Link web chat</h2>
+    <label for="chat-url">Web chat URL</label>
+    <input id="chat-url" type="url" maxlength="2048" required>
+    <p id="link-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button cancel" type="button">Cancel</button><button id="save-link" class="button primary" type="submit">Save link</button></div>
+  </form></dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <dialog id="files-dialog">
+    <h2>Project files</h2>
+    <form id="file-connection">
+      <label for="file-token">Combined WS access token</label>
+      <input id="file-token" type="password" maxlength="4096" autocomplete="off" required>
+      <p>Choose documents, images, or other files up to 20 MiB each.</p>
+      <div class="actions">
+        <button class="button" value="list">Load files</button>
+        <button class="button primary" value="upload">Upload files</button>
+      </div>
+    </form>
+    <p id="file-status" role="status"></p>
+    <ul id="project-files"></ul>
+    <div class="dialog-actions"><button class="button cancel" type="button">Close</button></div>
+  </dialog>
+</body>
+</html>

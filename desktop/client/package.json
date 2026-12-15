@@ -1,0 +1,13 @@
+{
+  "name": "@combined-ws/desktop",
+  "private": true,
+  "version": "0.1.0",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "node launch.cjs",
+    "test": "node --test shared-memory-connection.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}

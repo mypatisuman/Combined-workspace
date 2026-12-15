@@ -1,0 +1,24 @@
+:8080 {
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+
+	@backend path /api/* /mcp /mcp/* /oauth/* /.well-known/* /healthz /readyz
+	handle @backend {
+		request_body {
+			max_size 22MB
+		}
+		reverse_proxy api:8000 {
+			stream_timeout 15m
+			stream_close_delay 15s
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 60s
+			}
+		}
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "combined_ws_local",
+      "credentials": [
+        {
+          "accessKey": "replace-with-local-s3-access-key",
+          "secretKey": "replace-with-local-s3-secret-key"
+        }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

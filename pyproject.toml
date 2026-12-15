@@ -1,0 +1,76 @@
+[project]
+name = "combined-ws-workspace"
+version = "0.1.0"
+description = "Combined WS — Cross-platform AI project intelligence and persistent memory monorepo"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "combined-ws-api",
+    "combined-ws-contracts",
+    "combined-ws-core",
+    "combined-ws-db",
+    "combined-ws-desktop",
+    "combined-ws-mcp",
+    "combined-ws-memory",
+    "combined-ws-plugin",
+    "combined-ws-provider-adapters",
+    "combined-ws-rag",
+    "combined-ws-storage",
+    "combined-ws-workers",
+]
+
+[tool.uv.workspace]
+members = [
+    "common/contracts",
+    "common/core",
+    "common/provider_adapters",
+    "common/db",
+    "common/storage",
+    "common/memory",
+    "common/rag",
+    "common/workers",
+    "common/api",
+    "mcp",
+    "desktop/backend",
+    "plugin/backend",
+]
+
+[tool.uv.sources]
+combined-ws-api = { workspace = true }
+combined-ws-contracts = { workspace = true }
+combined-ws-core = { workspace = true }
+combined-ws-db = { workspace = true }
+combined-ws-desktop = { workspace = true }
+combined-ws-mcp = { workspace = true }
+combined-ws-memory = { workspace = true }
+combined-ws-plugin = { workspace = true }
+combined-ws-provider-adapters = { workspace = true }
+combined-ws-rag = { workspace = true }
+combined-ws-storage = { workspace = true }
+combined-ws-workers = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "mongomock>=4.3.0,<5.0.0",
+    "ruff>=0.9.0,<1.0.0",
+    "mypy>=1.14.0,<2.0.0",
+    "pytest>=9.0.2,<10.0.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 110
+exclude = [".venv", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+exclude = [".venv/", "node_modules/"]
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*", "celery.*"]
+ignore_missing_imports = true

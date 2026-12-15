@@ -1,0 +1,42 @@
+[project]
+name = "combined-ws-api"
+version = "0.1.0"
+description = "Combined WS unified FastAPI runtime entrypoint and shared REST routers"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "combined-ws-contracts",
+    "combined-ws-core",
+    "combined-ws-db",
+    "combined-ws-desktop",
+    "combined-ws-mcp",
+    "combined-ws-memory",
+    "combined-ws-plugin",
+    "combined-ws-provider-adapters",
+    "combined-ws-rag",
+    "combined-ws-storage",
+    "combined-ws-workers",
+    "fastapi>=0.115.6,<1.0.0",
+    "pydantic>=2.12.0,<3.0.0",
+    "pymongo>=4.11.0,<5.0.0",
+    "uvicorn[standard]>=0.34.0,<1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/combined_ws_api"]
+
+[tool.uv.sources]
+combined-ws-contracts = { workspace = true }
+combined-ws-core = { workspace = true }
+combined-ws-db = { workspace = true }
+combined-ws-desktop = { workspace = true }
+combined-ws-mcp = { workspace = true }
+combined-ws-memory = { workspace = true }
+combined-ws-plugin = { workspace = true }
+combined-ws-provider-adapters = { workspace = true }
+combined-ws-rag = { workspace = true }
+combined-ws-storage = { workspace = true }
+combined-ws-workers = { workspace = true }

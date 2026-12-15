@@ -1,0 +1,18 @@
+[project]
+name = "combined-ws-provider-adapters"
+version = "0.1.0"
+description = "Provider-independent LLM, embedding, and archive importer adapter protocols"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "combined-ws-contracts",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/combined_ws_provider_adapters"]
+
+[tool.uv.sources]
+combined-ws-contracts = { workspace = true }

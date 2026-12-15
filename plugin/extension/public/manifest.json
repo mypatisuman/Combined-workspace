@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Combined WS Companion",
+  "version": "0.1.0",
+  "description": "Consent-based cross-platform AI memory companion for ChatGPT, Claude, and Gemini.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Combined WS"
+  }
+}

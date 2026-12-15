@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Combined WS</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <h1>Combined WS</h1>
+  <form id="connection">
+    <label for="endpoint">MCP server URL</label><input id="endpoint" type="url" required value="http://127.0.0.1:8000/mcp">
+    <label for="token">Access token</label><input id="token" type="password" autocomplete="off" placeholder="Enter to connect or renew">
+    <div class="actions"><button>Connect</button><button id="disconnect" type="button">Disconnect</button></div>
+  </form>
+  <small id="origin"></small>
+  <form id="retrieve">
+    <label for="workspace">Workspace</label><select id="workspace" required></select>
+    <label for="project">Project</label><select id="project" required></select>
+    <label for="branch">Branch</label><select id="branch" required></select>
+    <label for="query">Question for shared memory</label><input id="query" maxlength="2000" required>
+    <div class="actions"><button>Find evidence</button><button id="insert" type="button" disabled>Insert into empty composer</button></div>
+  </form>
+  <div class="actions"><button id="resume-handoff" type="button">Find ready handoff</button></div>
+  <label id="handoff-choice-label" for="handoff-choice" hidden>Choose a handoff</label>
+  <select id="handoff-choice" hidden></select>
+  <pre id="evidence" hidden></pre>
+  <section>
+    <h2>Capture a visible turn</h2><button id="preview">Preview active chat</button>
+    <form id="capture" hidden>
+      <label for="turn">Turn</label><select id="turn" required></select>
+      <pre id="turn-content"></pre>
+      <label for="sequence">Sequence number in this conversation</label><input id="sequence" type="number" min="0" max="10000000" required>
+      <label for="revision">Revision</label><input id="revision" type="number" min="1" max="1000000" value="1" required>
+      <button>Save this turn</button>
+    </form>
+  </section>
+  <p id="status" role="status"></p>
+  <script type="module" src="popup.js"></script>
+</body></html>

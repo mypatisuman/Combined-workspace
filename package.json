@@ -1,0 +1,12 @@
+{
+  "name": "combined-ws",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "desktop": "pnpm --filter @combined-ws/desktop start",
+    "extension:build": "pnpm --filter @combined-ws/extension build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "build": "pnpm --filter @combined-ws/web build"
+  }
+}

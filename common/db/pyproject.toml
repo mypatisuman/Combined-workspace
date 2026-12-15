@@ -1,0 +1,23 @@
+[project]
+name = "combined-ws-db"
+version = "0.1.0"
+description = "Shared MongoDB and Redis clients, tenant isolation, schemas, and repositories"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "combined-ws-contracts",
+    "combined-ws-core",
+    "pydantic>=2.12.0,<3.0.0",
+    "pymongo>=4.11.0,<5.0.0",
+    "redis>=5.2.0,<8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/combined_ws_db"]
+
+[tool.uv.sources]
+combined-ws-contracts = { workspace = true }
+combined-ws-core = { workspace = true }

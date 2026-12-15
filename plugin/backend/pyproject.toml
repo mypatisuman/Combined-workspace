@@ -1,0 +1,24 @@
+[project]
+name = "combined-ws-plugin"
+version = "0.1.0"
+description = "Plugin and browser-extension capability endpoints and origin policy helpers"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "combined-ws-contracts",
+    "combined-ws-core",
+    "combined-ws-mcp",
+    "fastapi>=0.115.6,<1.0.0",
+    "pydantic>=2.12.0,<3.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/combined_ws_plugin"]
+
+[tool.uv.sources]
+combined-ws-contracts = { workspace = true }
+combined-ws-core = { workspace = true }
+combined-ws-mcp = { workspace = true }

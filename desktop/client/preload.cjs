@@ -1,0 +1,26 @@
+const { contextBridge, ipcRenderer } = require("electron");
+
+contextBridge.exposeInMainWorld("desktop", {
+  pickFolder: () => ipcRenderer.invoke("workspace:pick-folder"),
+  checkApi: () => ipcRenderer.invoke("workspace:check-api"),
+  openProvider: (providerId, link) => ipcRenderer.invoke("workspace:open-provider", providerId, link),
+  apiStatus: (id) => ipcRenderer.invoke("workspace:api-status", id),
+  apiConnect: (id, key, model) => ipcRenderer.invoke("workspace:api-connect", id, key, model),
+  apiRemove: (id) => ipcRenderer.invoke("workspace:api-remove", id),
+  apiSend: (id, messages, reference) => ipcRenderer.invoke("workspace:api-send", id, messages, reference),
+  newChatInstance: (...args) => ipcRenderer.invoke("workspace:new-chat-instance", ...args),
+  handoff: (...args) => ipcRenderer.invoke("workspace:handoff", ...args),
+  memoryConnectionStatus: (localId) => ipcRenderer.invoke("workspace:memory-connection-status", localId),
+  connectMemory: (localId, token, link) => ipcRenderer.invoke("workspace:connect-memory", localId, token, link),
+  disconnectMemory: (localId) => ipcRenderer.invoke("workspace:disconnect-memory", localId),
+  chatTargets: (...args) => ipcRenderer.invoke("workspace:chat-targets", ...args),
+  createChatParent: (...args) => ipcRenderer.invoke("workspace:create-chat-parent", ...args),
+  chatMemory: (...args) => ipcRenderer.invoke("workspace:chat-memory", ...args),
+  answerFromMemory: (...args) => ipcRenderer.invoke("workspace:answer-from-memory", ...args),
+  validateChat: (providerId, link) => ipcRenderer.invoke("workspace:validate-chat", providerId, link),
+  copyDraft: (value) => ipcRenderer.invoke("workspace:copy-draft", value),
+  listFiles: (workspace, project, token) => ipcRenderer.invoke("workspace:list-files", workspace, project, token),
+  linkFileProject: (id, name, token) => ipcRenderer.invoke("workspace:link-file-project", id, name, token),
+  uploadFiles: (workspace, project, token) => ipcRenderer.invoke("workspace:upload-files", workspace, project, token),
+  downloadFile: (...args) => ipcRenderer.invoke("workspace:download-file", ...args),
+});

@@ -1,0 +1,9 @@
+body { width: 360px; padding: 14px; margin: 0; font: 14px system-ui, sans-serif; color: #172135; background: #fafbfe; }
+h1 { margin: 0 0 12px; font-size: 20px; }
+h2 { font-size: 15px; }
+label { display: block; margin: 8px 0 3px; }
+input, select { box-sizing: border-box; width: 100%; padding: 5px; font: inherit; }
+.actions { display: flex; gap: 6px; margin: 8px 0; }
+button { font: inherit; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 160px; overflow: auto; background: #eef1f8; padding: 8px; }
+small { overflow-wrap: anywhere; }

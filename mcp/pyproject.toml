@@ -1,0 +1,34 @@
+[project]
+name = "combined-ws-mcp"
+version = "0.1.0"
+description = "Remote Streamable HTTP MCP server, OAuth 2.1, gateway, and pilot launchers for Combined WS"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "combined-ws-contracts",
+    "combined-ws-core",
+    "combined-ws-db",
+    "combined-ws-memory",
+    "combined-ws-rag",
+    "fastapi>=0.115.6,<1.0.0",
+    "httpx>=0.28.1,<1.0.0",
+    "mcp>=2.3.0,<3.0.0",
+    "pydantic>=2.12.0,<3.0.0",
+    "pyjwt>=2.10.1,<3.0.0",
+    "pymongo>=4.11.0,<5.0.0",
+    "python-dotenv>=1.0.0",
+    "uvicorn[standard]>=0.34.0,<1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/combined_ws_mcp"]
+
+[tool.uv.sources]
+combined-ws-contracts = { workspace = true }
+combined-ws-core = { workspace = true }
+combined-ws-db = { workspace = true }
+combined-ws-memory = { workspace = true }
+combined-ws-rag = { workspace = true }
